@@ -1,0 +1,246 @@
+/* ===== الأساسيات ===== */
+:root {
+  --bg: #0f1019;
+  --surface: #161726;
+  --border: #26293f;
+  --text: #e0e0e8;
+  --muted: #b8bccc;
+  --accent: #4caf50;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+h2 {
+  margin: 0 0 10px;
+  font-size: 2rem;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 30px;
+}
+
+.card p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* ===== المهمة 1: شريط تنقل ثابت (Flexbox) ===== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 15px 5%;
+  background: rgba(15, 16, 25, 0.95);
+  border-bottom: 1px solid var(--border);
+  z-index: 10;
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+}
+
+.nav-links a:hover,
+.site-footer a:hover {
+  color: var(--accent);
+}
+
+/* ===== المهمة 2: القسم الرئيسي Hero (Flexbox) ===== */
+.hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 100px 5% 60px;
+  text-align: center;
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+}
+
+.hero h1 {
+  margin: 0 0 15px;
+  font-size: clamp(2.2rem, 6vw, 3.8rem);
+  line-height: 1.3;
+}
+
+.hero p {
+  max-width: 600px;
+  margin: 0 0 30px;
+  font-size: 1.15rem;
+  color: var(--muted);
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+}
+
+.btn {
+  padding: 12px 28px;
+  border: 2px solid var(--accent);
+  border-radius: 30px;
+  font-weight: 600;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.btn-outline {
+  color: var(--accent);
+}
+
+.btn:hover {
+  opacity: 0.85;
+}
+
+/* ===== المهمة 3: المميزات (Grid بـ 3 أعمدة) ===== */
+.features,
+.testimonials {
+  padding: 80px 5%;
+  text-align: center;
+}
+
+.features > p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  max-width: 1100px;
+  margin: 40px auto 0;
+}
+
+.icon {
+  font-size: 2.5rem;
+}
+
+.card h3 {
+  margin: 10px 0;
+}
+
+/* ===== المهمة 4: آراء العملاء (صف Flexbox) ===== */
+.testimonials {
+  background: var(--surface);
+}
+
+.testimonials-row {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 1100px;
+  margin: 40px auto 0;
+}
+
+.testimonial {
+  flex: 1 1 280px;
+  text-align: right;
+  background: var(--bg);
+}
+
+.author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.author img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.author strong {
+  color: var(--text);
+}
+
+/* ===== المهمة 5: التذييل (Grid بـ 3 أعمدة) ===== */
+.site-footer {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  padding: 60px 5% 30px;
+  border-top: 1px solid var(--border);
+}
+
+.site-footer h3 {
+  margin: 0 0 15px;
+}
+
+.site-footer li {
+  margin-bottom: 8px;
+}
+
+.site-footer a,
+.site-footer p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.copyright {
+  grid-column: 1 / -1;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+/* ===== الجوال ===== */
+@media (max-width: 768px) {
+  .features-grid,
+  .site-footer {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-links {
+    gap: 12px;
+    font-size: 0.9rem;
+  }
+}
